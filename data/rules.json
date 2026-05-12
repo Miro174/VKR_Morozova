@@ -1,0 +1,423 @@
+[
+  {
+    "name": "interaction-warfarin-nsaid",
+    "description": "Варфарин + НПВС: высокий риск кровотечения",
+    "ruleType": "INTERACTION",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        {
+          "fact": "hasDrug",
+          "params": { "inn": "варфарин" },
+          "operator": "equal",
+          "value": true
+        },
+        {
+          "any": [
+            { "fact": "hasDrug", "params": { "inn": "ибупрофен" },  "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "диклофенак" }, "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "напроксен" },  "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "мелоксикам" }, "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "кеторолак" },  "operator": "equal", "value": true }
+          ]
+        }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Сочетание варфарина с НПВС значительно повышает риск желудочно-кишечного и других кровотечений. При болевом синдроме замените НПВС на парацетамол. Необходима консультация врача."
+      }
+    }
+  },
+  {
+    "name": "interaction-warfarin-aspirin",
+    "description": "Варфарин + ацетилсалициловая кислота: высокий риск кровотечения",
+    "ruleType": "INTERACTION",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug", "params": { "inn": "варфарин" }, "operator": "equal", "value": true },
+        { "fact": "hasDrug", "params": { "inn": "ацетилсалициловая кислота" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Одновременный приём варфарина и аспирина резко повышает риск серьёзных кровотечений. Сочетание допустимо только по строгим показаниям (например, острый коронарный синдром) под медицинским наблюдением."
+      }
+    }
+  },
+  {
+    "name": "interaction-warfarin-ssri",
+    "description": "Варфарин + СИОЗС: повышенный риск кровотечения",
+    "ruleType": "INTERACTION",
+    "priority": 8,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug", "params": { "inn": "варфарин" }, "operator": "equal", "value": true },
+        {
+          "any": [
+            { "fact": "hasDrug", "params": { "inn": "флуоксетин" }, "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "сертралин" },  "operator": "equal", "value": true }
+          ]
+        }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "СИОЗС угнетают агрегацию тромбоцитов и усиливают антикоагулянтный эффект варфарина. Необходим более частый контроль МНО (особенно в первые 2–4 недели) и наблюдение за признаками кровотечения."
+      }
+    }
+  },
+  {
+    "name": "interaction-warfarin-amitriptyline",
+    "description": "Варфарин + амитриптилин: умеренное усиление антикоагуляции",
+    "ruleType": "INTERACTION",
+    "priority": 6,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug", "params": { "inn": "варфарин" },     "operator": "equal", "value": true },
+        { "fact": "hasDrug", "params": { "inn": "амитриптилин" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "MEDIUM",
+        "recommendation": "Амитриптилин может умеренно усиливать антикоагулянтный эффект варфарина. Рекомендуется контроль МНО при начале или отмене амитриптилина."
+      }
+    }
+  },
+  {
+    "name": "interaction-digoxin-verapamil",
+    "description": "Дигоксин + верапамил: противопоказанное сочетание",
+    "ruleType": "INTERACTION",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug", "params": { "inn": "дигоксин" },   "operator": "equal", "value": true },
+        { "fact": "hasDrug", "params": { "inn": "верапамил" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "CONTRAINDICATED",
+        "recommendation": "Верапамил повышает концентрацию дигоксина в крови на 50–75% и замедляет AV-проводимость. Высокий риск тяжёлой брадикардии и AV-блокады. Сочетание противопоказано. Проконсультируйтесь с кардиологом."
+      }
+    }
+  },
+  {
+    "name": "interaction-theophylline-ciprofloxacin",
+    "description": "Теофиллин + ципрофлоксацин: токсичность теофиллина",
+    "ruleType": "INTERACTION",
+    "priority": 9,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug", "params": { "inn": "теофиллин" },     "operator": "equal", "value": true },
+        { "fact": "hasDrug", "params": { "inn": "ципрофлоксацин" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Ципрофлоксацин ингибирует CYP1A2 и повышает концентрацию теофиллина в 1,5–2 раза. Риск судорог, тахикардии и других симптомов токсичности. Требуется снижение дозы теофиллина и контроль его уровня в крови."
+      }
+    }
+  },
+  {
+    "name": "interaction-clopidogrel-omeprazole",
+    "description": "Клопидогрел + омепразол: снижение антиагрегантного эффекта",
+    "ruleType": "INTERACTION",
+    "priority": 7,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug", "params": { "inn": "клопидогрел" }, "operator": "equal", "value": true },
+        { "fact": "hasDrug", "params": { "inn": "омепразол" },   "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "MEDIUM",
+        "recommendation": "Омепразол ингибирует CYP2C19 и снижает образование активного метаболита клопидогрела на 40–50%. При необходимости ИПП предпочтительнее пантопразол (меньше ингибирует CYP2C19). Обсудите с кардиологом."
+      }
+    }
+  },
+  {
+    "name": "interaction-simvastatin-amlodipine",
+    "description": "Симвастатин + амлодипин: риск миопатии при высоких дозах",
+    "ruleType": "INTERACTION",
+    "priority": 6,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug", "params": { "inn": "симвастатин" }, "operator": "equal", "value": true },
+        { "fact": "hasDrug", "params": { "inn": "амлодипин" },   "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "MEDIUM",
+        "recommendation": "Амлодипин умеренно повышает экспозицию симвастатина. Доза симвастатина не должна превышать 20 мг/сут при одновременном приёме. Рассмотрите замену на аторвастатин — он менее подвержен этому взаимодействию."
+      }
+    }
+  },
+  {
+    "name": "disease-metformin-ckd",
+    "description": "Метформин при хронической болезни почек",
+    "ruleType": "DISEASE_RISK",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",    "params": { "inn": "метформин" },               "operator": "equal", "value": true },
+        { "fact": "hasDisease", "params": { "slug": "хроническая-болезнь-почек" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "CONTRAINDICATED",
+        "recommendation": "Метформин противопоказан при СКФ < 30 мл/мин/1,73 м² из-за риска лактацидоза. При СКФ 30–45 — применять с осторожностью, не превышая 1000 мг/сут. Обратитесь к эндокринологу для подбора замены."
+      }
+    }
+  },
+  {
+    "name": "disease-nsaid-peptic-ulcer",
+    "description": "НПВС при язвенной болезни желудка",
+    "ruleType": "DISEASE_RISK",
+    "priority": 9,
+    "conditions": {
+      "all": [
+        {
+          "any": [
+            { "fact": "hasDrug", "params": { "inn": "ибупрофен" },  "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "диклофенак" }, "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "напроксен" },  "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "мелоксикам" }, "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "кеторолак" },  "operator": "equal", "value": true }
+          ]
+        },
+        { "fact": "hasDisease", "params": { "slug": "язвенная-болезнь-желудка" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "НПВС угнетают синтез защитных простагландинов слизистой желудка и значительно повышают риск обострения язвы и кровотечения. Применение противопоказано без обязательного прикрытия ингибитором протонной помпы. Проконсультируйтесь с врачом."
+      }
+    }
+  },
+  {
+    "name": "disease-aspirin-asthma",
+    "description": "Аспирин при бронхиальной астме",
+    "ruleType": "DISEASE_RISK",
+    "priority": 9,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",    "params": { "inn": "ацетилсалициловая кислота" }, "operator": "equal", "value": true },
+        { "fact": "hasDisease", "params": { "slug": "бронхиальная-астма" },        "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Около 10–20% пациентов с бронхиальной астмой имеют аспириновую непереносимость (триада Видаля). Приём аспирина может спровоцировать тяжёлый бронхоспазм. Замените на парацетамол. Проверьте, нет ли у вас аспириновой астмы."
+      }
+    }
+  },
+  {
+    "name": "disease-nsaid-ckd",
+    "description": "НПВС при хронической болезни почек",
+    "ruleType": "DISEASE_RISK",
+    "priority": 8,
+    "conditions": {
+      "all": [
+        {
+          "any": [
+            { "fact": "hasDrug", "params": { "inn": "ибупрофен" },  "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "диклофенак" }, "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "напроксен" },  "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "мелоксикам" }, "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "кеторолак" },  "operator": "equal", "value": true }
+          ]
+        },
+        { "fact": "hasDisease", "params": { "slug": "хроническая-болезнь-почек" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "НПВС снижают почечный кровоток за счёт ингибирования простагландинов и могут ускорить снижение СКФ. По возможности замените на парацетамол. При необходимости — кратковременно, в минимальной дозе, с контролем функции почек."
+      }
+    }
+  },
+  {
+    "name": "disease-doxycycline-pregnancy",
+    "description": "Доксициклин при беременности",
+    "ruleType": "DISEASE_RISK",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",    "params": { "inn": "доксициклин" }, "operator": "equal", "value": true },
+        { "fact": "hasDisease", "params": { "slug": "беременность" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "CONTRAINDICATED",
+        "recommendation": "Доксициклин откладывается в костях и зубах плода, вызывая нарушение их развития и пигментацию зубов. Категорически противопоказан со II триместра. Обратитесь к врачу для выбора безопасного антибиотика (например, амоксициллин)."
+      }
+    }
+  },
+  {
+    "name": "disease-ciprofloxacin-epilepsy",
+    "description": "Ципрофлоксацин при эпилепсии",
+    "ruleType": "DISEASE_RISK",
+    "priority": 7,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",    "params": { "inn": "ципрофлоксацин" }, "operator": "equal", "value": true },
+        { "fact": "hasDisease", "params": { "slug": "эпилепсия" },       "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "MEDIUM",
+        "recommendation": "Фторхинолоны снижают порог судорожной готовности путём антагонизма ГАМК-рецепторов. При эпилепсии применять с осторожностью. Сообщите неврологу о назначении ципрофлоксацина."
+      }
+    }
+  },
+  {
+    "name": "disease-verapamil-heart-failure",
+    "description": "Верапамил при систолической сердечной недостаточности",
+    "ruleType": "DISEASE_RISK",
+    "priority": 9,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",    "params": { "inn": "верапамил" },             "operator": "equal", "value": true },
+        { "fact": "hasDisease", "params": { "slug": "сердечная-недостаточность" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Верапамил обладает выраженным отрицательным инотропным эффектом и противопоказан при систолической ХСН (ФВ < 40%). Может резко ухудшить состояние. Проконсультируйтесь с кардиологом."
+      }
+    }
+  },
+  {
+    "name": "situation-aspirin-surgery",
+    "description": "Аспирин перед плановой операцией",
+    "ruleType": "SITUATION_RISK",
+    "priority": 9,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",      "params": { "inn": "ацетилсалициловая кислота" }, "operator": "equal", "value": true },
+        { "fact": "hasSituation", "params": { "slug": "плановая-операция" },         "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Аспирин необратимо ингибирует агрегацию тромбоцитов. Стандартная рекомендация: отменить за 7 дней до плановой операции. Решение об отмене принимает хирург индивидуально — при высоком тромботическом риске аспирин может не отменяться."
+      }
+    }
+  },
+  {
+    "name": "situation-warfarin-surgery",
+    "description": "Варфарин перед плановой операцией",
+    "ruleType": "SITUATION_RISK",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",      "params": { "inn": "варфарин" },        "operator": "equal", "value": true },
+        { "fact": "hasSituation", "params": { "slug": "плановая-операция" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Варфарин необходимо отменить за 5 дней до плановой операции с контролем МНО накануне вмешательства. При высоком тромботическом риске — bridge-терапия низкомолекулярными гепаринами. Обязательна консультация хирурга и терапевта."
+      }
+    }
+  },
+  {
+    "name": "situation-metformin-ct-contrast",
+    "description": "Метформин и КТ с йодным контрастом",
+    "ruleType": "SITUATION_RISK",
+    "priority": 10,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",      "params": { "inn": "метформин" },           "operator": "equal", "value": true },
+        { "fact": "hasSituation", "params": { "slug": "кт-с-йодным-контрастом" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Йодный контраст может временно ухудшить функцию почек, вызвав накопление метформина и риск лактацидоза. Стандартная схема: отменить метформин за 48 ч до КТ, возобновить через 48 ч после при нормальных показателях креатинина."
+      }
+    }
+  },
+  {
+    "name": "situation-nsaid-blood-test",
+    "description": "НПВС и аспирин перед сдачей анализов крови",
+    "ruleType": "SITUATION_RISK",
+    "priority": 5,
+    "conditions": {
+      "all": [
+        {
+          "any": [
+            { "fact": "hasDrug", "params": { "inn": "ибупрофен" },               "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "диклофенак" },              "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "напроксен" },               "operator": "equal", "value": true },
+            { "fact": "hasDrug", "params": { "inn": "ацетилсалициловая кислота" }, "operator": "equal", "value": true }
+          ]
+        },
+        { "fact": "hasSituation", "params": { "slug": "сдача-анализов-крови" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "MEDIUM",
+        "recommendation": "НПВС и аспирин влияют на агрегацию тромбоцитов и могут исказить результаты коагулограммы. При контроле воспалительных маркеров (СОЭ, СРБ) НПВС снижают их уровень. Сообщите врачу о приёме препаратов."
+      }
+    }
+  },
+  {
+    "name": "situation-glibenclamide-blood-test",
+    "description": "Глибенкламид при сдаче анализов натощак",
+    "ruleType": "SITUATION_RISK",
+    "priority": 7,
+    "conditions": {
+      "all": [
+        { "fact": "hasDrug",      "params": { "inn": "глибенкламид" },      "operator": "equal", "value": true },
+        { "fact": "hasSituation", "params": { "slug": "сдача-анализов-крови" }, "operator": "equal", "value": true }
+      ]
+    },
+    "event": {
+      "type": "finding",
+      "params": {
+        "riskLevel": "HIGH",
+        "recommendation": "Глибенкламид стимулирует секрецию инсулина независимо от приёма пищи. При сдаче анализов натощак высок риск гипогликемии. Проконсультируйтесь с врачом: возможно, следует пропустить утреннюю дозу или перенести приём после анализов."
+      }
+    }
+  }
+]

@@ -1,0 +1,133 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Справочники ────────────────────────────────────────────────────
+
+model Drug {
+  id          String  @id @default(cuid())
+  name        String                        // торговое название
+  inn         String                        // МНН
+  slug        String  @unique
+  description String?
+  category    String?
+
+  interactionsAsA DrugInteraction[] @relation("DrugA")
+  interactionsAsB DrugInteraction[] @relation("DrugB")
+  diseaseRisks    DrugDiseaseRisk[]
+  profiles        UserProfile[]     @relation("ProfileDrugs")
+}
+
+model Disease {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  description String?
+
+  drugRisks DrugDiseaseRisk[]
+  profiles  UserProfile[]     @relation("ProfileDiseases")
+}
+
+model Situation {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  description String?
+
+  userProfiles UserProfile[]
+}
+
+// ─── Взаимодействия (для карточек препаратов) ───────────────────────
+// Правило хранения: drugA.inn < drugB.inn (алфавитный порядок по МНН)
+// Запрос: WHERE drugAId = ? OR drugBId = ?
+
+model DrugInteraction {
+  id             String    @id @default(cuid())
+  drugAId        String
+  drugBId        String
+  riskLevel      String                     // LOW | MEDIUM | HIGH | CONTRAINDICATED
+  mechanism      String?
+  description    String
+  recommendation String
+
+  drugA Drug @relation("DrugA", fields: [drugAId], references: [id])
+  drugB Drug @relation("DrugB", fields: [drugBId], references: [id])
+
+  @@unique([drugAId, drugBId])
+}
+
+model DrugDiseaseRisk {
+  id             String    @id @default(cuid())
+  drugId         String
+  diseaseId      String
+  riskLevel      String                     // LOW | MEDIUM | HIGH | CONTRAINDICATED
+  description    String
+  recommendation String
+
+  drug    Drug    @relation(fields: [drugId], references: [id])
+  disease Disease @relation(fields: [diseaseId], references: [id])
+
+  @@unique([drugId, diseaseId])
+}
+
+// ─── Движок правил ──────────────────────────────────────────────────
+// conditionsJson хранит { conditions, event } для json-rules-engine
+
+model Rule {
+  id             String  @id @default(cuid())
+  name           String  @unique
+  description    String                     // объяснение для пользователя
+  ruleType       String                     // INTERACTION | DISEASE_RISK | SITUATION_RISK
+  priority       Int     @default(1)
+  conditionsJson String                     // JSON: { conditions, event }
+  isActive       Boolean @default(true)
+  sourceFile     String  @default("rules.json")
+}
+
+// ─── Пользователи и профили ─────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  profile         UserProfile?
+  analysisHistory AnalysisHistory[]
+}
+
+// Сохранённый список препаратов, болезней и ситуации
+model UserProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  situationId String?
+  updatedAt   DateTime @updatedAt
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  situation Situation? @relation(fields: [situationId], references: [id])
+
+  // Implicit many-to-many — Prisma создаст join-таблицы _ProfileDrugs и _ProfileDiseases
+  drugs    Drug[]    @relation("ProfileDrugs")
+  diseases Disease[] @relation("ProfileDiseases")
+}
+
+// ─── История анализов ───────────────────────────────────────────────
+// Денормализованные снимки входа и результата — для отображения без JOIN
+
+model AnalysisHistory {
+  id         String   @id @default(cuid())
+  userId     String?
+  inputJson  String                         // снимок входных данных
+  resultJson String                         // снимок полного результата
+  riskLevel  String                         // итоговый максимальный риск
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
